@@ -111,7 +111,6 @@ After this process is done you're finally ready to test the game. But while the 
 8. Add these imports into your logic class
 ```
         using Appcoins.Purchasing;
-        using UnityEngine.Purchasing;
 ```
 
 9. Define product ids
