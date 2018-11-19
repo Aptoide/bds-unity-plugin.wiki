@@ -6,7 +6,7 @@ This is the official Unity plugin for the AppCoins Protocol that allows you to i
 
 ## About AppCoins Unity Plugin
 This plugin is developed to support the  [AppCoins](https://appcoins.io/) protocol.
- Integrating this plugin allows developers to integrate the AppCoins In-App Billing and the AppCoins Reward campaigns into their games.
+ Integrating this plugin allows developers to use the AppCoins In-App Billing and the AppCoins Reward campaigns into their games.
 
 ## Warnings
 ⚠️ On previous versions of the plugin, if you had Unity 2018.X you could just build and run normally. Unfortunately this is not the case anymore! All versions of Unity need to use the Custom Build Window.⚠️
@@ -15,8 +15,6 @@ This plugin is developed to support the  [AppCoins](https://appcoins.io/) protoc
 To successfully run the project you need to do couple of things.
 ### Setup a Wallet
 1. Download and install _AppCoins Wallet_ app (you can get it on [Aptoide](https://appcoins-wallet.en.aptoide.com/?store-name=asf-store) or [GooglePlay](https://play.google.com/store/apps/details?id=com.appcoins.wallet))
-
-2. Open _AppCoins Wallet_ and create or restore a wallet
 
 ### Register on BDS
 1. Go to the [BDS](https://blockchainds.com/) website and press the _Sign Up_ button. Press the _Developer_ button.
@@ -31,59 +29,40 @@ To successfully run the project you need to do couple of things.
 
 6. You'll be redirected to the _BDS portal_ and have your account confirmed. You can now login by pressing the _Login_ button, filling in your details and pressing the _Login_ button again.
 
-7. Congratulations! You're now inside the BDS portal, ready to upload your first app. Before that let's get your _BDS Wallet Address_. On the left pane click _Wallet_ then click _Deposit APPC_. This will load give you your _BDS Wallet Address_ store it as you will need it later.
+7. Congratulations! You're now inside the BDS portal, ready to upload your first app. To do that press the __Add App__ button.
 
-8. Now on the same left pane click _Manage Apps_ and the _Add App_.
+8. Now you're asked if you have in-apps in your app. If you do select __Yes, I have in-app purchases.__ and go to step 12. If you don't select __No__ and keep going. 
 
-9. Fill in the _app package name_ (should be the same as the one used for Google Play). Press the _Next_ button.
+9. Fill in the app package name (should be the same as the one used for Google Play). Press the Next button.
 
-10. Now you're asked if you want to start monetizing your app. Whatever the answer, make sure that you store the _Public Key_ that's given to you next to the _Wallet Address_. You'll need both these values as inputs when integrating the plugin on Unity.
+9. Now enter the app's package name and read the __Warnings__ and __Recommendations__ sections. Hit __Next__.
 
-### First App upload
-Time to upload an APK of your app. For the upload to get through there are some mandatory steps that you need to follow.
+10. Now you're asked if you want to start monetizing your app. Whatever the answer, make sure that you store the __Public Key__ that's given to you. 
 
-- **Mandatory**:
-It's mandatory that the APK does NOT feature the Google billing permission. To do this you need to edit the AndroidManifest.xml and remove the line:
+11. Jump to section __Wallet Address__
 
-```
-<uses-permission android:name="com.android.vending.BILLING" />
-```
-- **Mandatory**:
-The uploaded APK has to be signed (ideally with the same key used for Google Play). If you don't know how to do this check the section below **To make a signed build**
+12. Now you're in your App's home page. There are 3 tabs: 
+* Certification - Here you'll be asked to certify the app after you upload it
+* In-App Billing - Here you can create in-app products and get your __Public Key__
+* Upload App Release - Here you can upload new releases of your app
 
-- **Mandatory**:
-If your app has IAP you have to add the BDS billing permission to the manifest. Failing to do so will block the creation of IAP Products on the BDS Portal. To add the permission you need to edit the AndroidManifest.xml and add the line _uses-permission_ like so:
+### In-App Billing
+To create in-app products click the __In-App Billing__ tab.
 
-```
-=Example AndroidManifest.xml=
-<?xml version="1.0" encoding="utf-8"?>
-<manifest
-  xmlns:android="http://schemas.android.com/apk/res/android"
-  package="com.your.app"
-  xmlns:tools="http://schemas.android.com/tools"
-  android:installLocation="preferExternal">
+1. Take a look at the __Public Key__ and make note of it. You'll need it later when setting up the plugin.
 
-  ...
+2. Create each product by filling in the product id (The SKU) the title, description and price. Notice you can chose the fixed currency you desire (USD or APPC).
 
-  <uses-permission android:name="com.appcoins.BILLING" />
+### Wallet Address
+Now it's time to know what your wallet address is.
 
-  ...
+1. Click __Wallet__ on the left column
 
-</manifest>
-```
+2. Now click __Deposit APPC__
 
-This app submission is mandatory and essential to enable the next step: Certification. Your app needs to be certified for the integration to work. You can't even test it before the certification process is done, as the service will act like if your app does not exist.
+3. Store the value of __Current deposit address__ right next to __Public Key__
 
-To certify the app you have two options.
-
-- If you’re distributing this app on Google Play, with the same package name, we can send you a link to the contact e-mail associated to that app. Simply open the link on that e-mail and your app will be certified.
-With this method your app is ready to be distributed on Aptoide with no action from the BDS team.
-
-- If this package isn’t on Google Play, you can download a blank APK, sign it (with the same key you signed the app you uploaded) and upload it to BDS
-This method will require the BDS team to review your request to assure the app is indeed yours and is not infringing any Intelectual Property. This process should last no longer than 5 working days
-
-After this process is done you're finally ready to test the game. But while the certification is pending you can start to look at next section.
-## Integrating the plugin into your game
+## Integrating the plugin into your game (Testing the sample)
 
 1. Make sure you carefully went through all the pre-requisites.
 
@@ -108,22 +87,24 @@ After this process is done you're finally ready to test the game. But while the 
 
 ![message](Screenshots/message.png)
 
-8. Add these imports into your logic class
+## Integrating the plugin into your game (Making it work for your game)
+
+1. Add these imports into your logic class
 ```
         using Appcoins.Purchasing;
 ```
 
-9. Define product ids
+2. If you have In-app Purchases, define the product ids you created
 ```
         public static string kYourProductID = "yourSkuID";
         public static string kOtherProductID = "otherSkuID";
 ```
-10. Define outlet for Purchaser class
+3. Define outlet for Purchaser class
 ```
         [SerializeField]
         private Purchaser _purchaser;
 ```
-11. Define OnPurchaseSuccess to process the purchase result
+4. Define OnPurchaseSuccess to process the purchase result
 ```
         private void OnPurchaseSuccess(AppcoinsProduct product)
         {
@@ -136,20 +117,20 @@ After this process is done you're finally ready to test the game. But while the 
             }
         }
 ```
-12. Setup purchaser with defined product ids and correct product types
+5. Setup purchaser with defined product ids and correct product types
 ```
         void SetupPurchaser() {
             _purchaser.onInitializeSuccess.AddListener(OnInitializeSuccess);
             _purchaser.onPurchaseSuccess.AddListener(OnPurchaseSuccess);
 
-            _purchaser.AddProduct(kYourProductID, ProductType.Consumable);
-            _purchaser.AddProduct(kOtherProductID, ProductType.NonConsumable);
+            _purchaser.AddProduct(kYourProductID, AppcoinsProductType.Consumable);
+            _purchaser.AddProduct(kOtherProductID, AppcoinsProductType.NonConsumable);
 
             //Only call initialize after adding all products!
             _purchaser.InitializePurchasing();
        }
 ```
-13. Call the function you just created when you want to initialize the Purchasing system. We want it as soon as possible so we add it to the Start method of our logic class.
+6. Call the function you just created when you want to initialize the Purchasing system. We want it as soon as possible so we add it to the Start method of our logic class.
 
 ```
         void Start () {
@@ -158,11 +139,11 @@ After this process is done you're finally ready to test the game. But while the 
         }
 ```
 
-14. Create an instance of the prefab _AppcoinsPurchasing_ located on the Prefabs folder.
+7. Create an instance of the prefab _AppcoinsPurchasing_ located on the Prefabs folder.
 
-15. Fill it in with the appropriate values for _Developer Wallet Address_ and _Developer BDS Public Key_ that you previously stored during the pre-requisites steps. (The default ones are working for the sample app)
+8. Fill it in with the appropriate values for _Developer Wallet Address_ and _Public Key_ that you previously stored during the pre-requisites steps. (The default ones are working for the sample app)
 
-16. Make sure to drag _AppcoinsPurchasing_ game object to the purchaser outlet your created in your logic object.
+9. Make sure to drag _AppcoinsPurchasing_ game object to the purchaser outlet ## ## your created in your logic object.
 
 **NOTE:** If you want to easily debug the interactions with the BDS Purchasing system, you can attach a Unity.Text label to the Purchaser Status text outlet.
 
@@ -172,6 +153,150 @@ After this process is done you're finally ready to test the game. But while the 
 string priceStr = appcoinsPurchasing.GetAPPCPriceStringForSKU(someSkuID);
 
 ```
+
+## To build the project
+
+**WARNING**
+⚠️ On previous versions of the plugin, if you had Unity 2018.X you could just build and run normally. Unfortunately this is not the case anymore! All versions of Unity need to use the Custom Build Window. ⚠️
+
+Go to the build menu (File -> Build Settings)
+1. Check that the build system is set to "Gradle"
+(if the import was done correctly this should've changed automatically).
+
+![picture](Screenshots/buildSystemGradle.png)
+
+Now click _Player Settings_.
+
+On the _Player Settings_ window:
+
+2. Click the other settings panel
+
+3. Make sure you change the package name to your liking (the one defined during app creation on BDS).
+
+4. Make sure that you have min sdk version set to 21 (if the import was done correctly this should've changed automatically).
+
+**Unity 2018.X and below (till Unity 5.6)**
+
+1. Close the _Player Settings_ window
+
+2. On the top bar click _AppCoins_
+
+3. Click _Android Custom Build_
+
+4. This popup will show up
+
+![customBuild](Screenshots/customBuild.png)
+
+5. The gradle path should be picked from the path to your Android Studio installation. Please check that the version matches your own. 
+
+6. Gradle and Dex heap size are just to be changed if you have issues building.
+
+7. The adb path will be picked by you (assuming you have Android SDK installed)
+
+8. Pick the scenes you want to include. The ones added to the build settings, as well as the scene you're currently added, will automatically be selected for you
+
+9. When you click _Confirm_ a pop up will show up asking you to pick a folder to generate the _Android_ project to. Pick a folder of your liking preferably inside the project root (it can't be the project root itself).
+
+  **NOTE:** The final build will be located here:
+  FolderYouChoseToBuildTo/ProjectName/build/outputs/apk/
+  in a subfolder called debug or release, depending on build settings)
+
+10. When you pick the folder the build process will start. The normal build process will happen and then the custom build process will kick in opening a terminal window. Unity might seem to be not responding but worry not! This is normal because it's waiting for the terminal processes to finish.
+
+11. If you ticked _Install build when done?_ make sure you have your phone connected to the computer and that you unlock it to allow ADB to install
+
+12. If you ticked _Run build when done?_ make sure you have your phone connected to the computer and that you unlock it to allow ADB to run
+
+13. The build process completed. You can run the app on your phone!
+
+## To make a signed build
+1. Go to Edit -> Project Settings -> Player
+
+2. Open the Publishing Settings tab
+
+If you already have a keystore:
+
+3. Tick "Use Existing Keystore" and then click "Browse keystore" to fetch it.
+
+4. You have to provide the keystore password to allow Unity to read the key aliases.
+
+5. Pick the correct alias and provide its password as well
+
+ ![picture](Screenshots/keyStore.png)
+
+6. You're done!
+
+If you don't have a key already:
+
+7. Tick "Create new keystore..." and then click "Browse Keystore"
+
+8. Now pick the path where the key will be created
+
+9. Now pick a password and write it again to confirm
+
+10. Click the alias dropdown and then chose "Create a new key"
+
+![picture](Screenshots/pickAlias.png)
+
+11. Fill in all the details and click "Create Key"
+
+![picture](Screenshots/createAlias.png)
+
+12. Now go back to the alias dropdown and pick the alias you just created
+
+13. You're done!
+
+### First App upload
+Time to upload an APK of your app. For the upload to get through there are some mandatory steps that you need to follow.
+
+- **Mandatory**:
+It's mandatory that the APK does NOT feature the Google billing permission. To do this you need to edit the AndroidManifest.xml and remove the line:
+
+```
+<uses-permission android:name="com.android.vending.BILLING" />
+```
+
+If the plugin was correctly integrated this step should be already done for you.
+
+- **Mandatory**:
+The uploaded APK has to be signed (ideally with the same key used for Google Play). If you don't know how to do this check the section below **To make a signed build**
+
+- **Mandatory**:
+If your app has IAP you have to add the BDS billing permission to the manifest.
+If the plugin was correctly integrated this step should be already done for you.
+To manually add the permission you need to edit the AndroidManifest.xml and add the line _uses-permission_ like so:
+
+```
+=Example AndroidManifest.xml=
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  package="com.your.app"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:installLocation="preferExternal">
+
+  ...
+
+  <uses-permission android:name="com.appcoins.BILLING" />
+
+  ...
+
+</manifest>
+```
+
+This app submission will enable the next step: Certification. Your app needs to be certified for the integration to work. You can't even test it before the certification process is done, as the service will act like if your app does not exist.
+
+To certify the app you have two options.
+
+- If you’re distributing this app on Google Play, with the same package name, we can send you a link to the contact e-mail associated to that app. Simply open the link on that e-mail and your app will be certified.
+With this method your app is ready to be distributed on Aptoide with no action from the BDS team.
+
+- If this package isn’t on Google Play, you can download a blank APK, sign it (with the same key you signed the app you uploaded) and upload it to BDS
+This method will require the BDS team to review your request to assure the app is indeed yours and is not infringing any Intelectual Property. This process should last no longer than 5 working days
+
+After this process is done you're finally ready to test the game. 
+
+You're DONE! Congrats!
 
 ## Custom Payload Validation
 
@@ -234,97 +359,3 @@ BDS strongly recommends to use:
 - Vercode: higher than Google Play, by adding an extra digit - different than 0- in the left (e.g.: vercode Play=“573”, vercode BDS=“1573”)
 
 To know more about this please check the [BDS FAQ](https://blockchainds.com/faq)
-
-## To build the project
-
-**WARNING**
-⚠️ On previous versions of the plugin, if you had Unity 2018.X you could just build and run normally. Unfortunately this is not the case anymore! All versions of Unity need to use the Custom Build Window. ⚠️
-
-Go to the build menu (File -> Build Settings)
-1. Check that the build system is set to "Gradle"
-(if the import was done correctly this should've changed automatically).
-
-![picture](Screenshots/buildSystemGradle.png)
-
-Now click _Player Settings_.
-
-On the _Player Settings_ window:
-
-2. Click the other settings panel
-
-3. Make sure you change the package name to your liking.
-
-4. Make sure that you have min sdk version set to 21 (if the import was done correctly this should've changed automatically).
-
-**Unity 2018.X and below (till Unity 5.6)**
-
-1. Close the _Player Settings_ window
-
-2. On the top bar click _AppCoins_
-
-3. Click _Android Custom Build_
-
-4. This popup will show up
-
-![customBuild](Screenshots/customBuild.png)
-
-5. The gradle path should be picked from the path to your Android Studio installation
-
-6. Gradle and Dex heap size are just to be changed if you have issues building.
-
-7. The adb path will be picked by you (assuming you have Android SDK installed)
-
-8. Pick the scenes you want to include. The ones added to the build settings, as well as the scene you're currently added, will automatically be selected for you
-
-9. When you click _Confirm_ a pop up will show up asking you to pick a folder to generate the _Android_ project to. Pick a folder of your liking preferably inside the project root (it can't be the project root itself).
-
-  **NOTE:** The final build will be located here:
-  FolderYouChoseToBuildTo/ProjectName/build/outputs/apk/
-  in a subfolder called debug or release, depending on build settings)
-
-10. When you pick the folder the build process will start. The normal build process will happen and then the custom build process will kick in opening a terminal window. Unity might seem to be not responding but worry not! This is normal because it's waiting for the terminal processes to finish.
-
-11. If you ticked _Install build when done?_ make sure you have your phone connected to the computer and that you unlock it to allow ADB to install
-
-12. If you ticked _Run build when done?_ make sure you have your phone connected to the computer and that you unlock it to allow ADB to run
-
-13. The build process completed. You can run the app on your phone!
-
-## To make a signed build
-1. Go to Edit -> Project Settings -> Player
-
-2. Open the Publishing Settings tab
-
-If you already have a keystore:
-
-3. Tick "Use Existing Keystore" and then click "Browse keystore" to fetch it.
-
-4. You have to provide the keystore password to allow Unity to read the key aliases.
-
-5. Pick the correct alias and provide its password as well
-
- ![picture](Screenshots/keyStore.png)
-
-6. You're done!
-
-If you don't have a key already:
-
-7. Tick "Create new keystore..." and then click "Browse Keystore"
-
-8. Now pick the path where the key will be created
-
-9. Now pick a password and write it again to confirm
-
-10. Click the alias dropdown and then chose "Create a new key"
-
-![picture](Screenshots/pickAlias.png)
-
-11. Fill in all the details and click "Create Key"
-
-![picture](Screenshots/createAlias.png)
-
-12. Now go back to the alias dropdown and pick the alias you just created
-
-13. You're done!
-
-You're DONE! Congrats!
