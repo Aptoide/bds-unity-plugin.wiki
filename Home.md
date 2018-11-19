@@ -31,15 +31,17 @@ To successfully run the project you need to do couple of things.
 
 7. Congratulations! You're now inside the BDS portal, ready to upload your first app. To do that press the __Add App__ button.
 
-8. Now you're asked if you have in-apps in your app. If you do select __Yes, I have in-app purchases.__ and go to step 12. If you don't, select __No__ and keep going. 
+8. Now you're asked if you have in-apps in your app. If you do select __Yes, I have in-app purchases.__ and go to step 13. If you don't, select __No__ and keep going. 
 
-9. Now enter the app's package name and read the __Warnings__ and __Recommendations__ sections. Hit __Next__.
+9. Now enter the app's package name and hit __Next__.
 
 10. Now you're asked if you want to start monetizing your app. Whatever the answer, make sure that you store the __Public Key__ that's given to you. 
 
 11. Jump to section __Wallet Address__
 
-12. Now you're in your App's home page. There are 3 tabs: 
+12. Now enter the app's package name and read the __Warnings__ and __Recommendations__ sections. Hit __Next__.
+
+13. Now you're in your App's home page. There are 3 tabs: 
 * Certification - Here you'll be asked to certify the app after you upload it
 * In-App Billing - Here you can create in-app products and get your __Public Key__
 * Upload App Release - Here you can upload new releases of your app
