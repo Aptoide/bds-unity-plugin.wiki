@@ -31,9 +31,7 @@ To successfully run the project you need to do couple of things.
 
 7. Congratulations! You're now inside the BDS portal, ready to upload your first app. To do that press the __Add App__ button.
 
-8. Now you're asked if you have in-apps in your app. If you do select __Yes, I have in-app purchases.__ and go to step 12. If you don't select __No__ and keep going. 
-
-9. Fill in the app package name (should be the same as the one used for Google Play). Press the Next button.
+8. Now you're asked if you have in-apps in your app. If you do select __Yes, I have in-app purchases.__ and go to step 12. If you don't, select __No__ and keep going. 
 
 9. Now enter the app's package name and read the __Warnings__ and __Recommendations__ sections. Hit __Next__.
 
@@ -139,11 +137,11 @@ Now it's time to know what your wallet address is.
         }
 ```
 
-7. Create an instance of the prefab _AppcoinsPurchasing_ located on the Prefabs folder.
+7. Find the _AppcoinsPurchasing_ located on the Prefabs folder and drag it to the hierarchy.
 
 8. Fill it in with the appropriate values for _Developer Wallet Address_ and _Public Key_ that you previously stored during the pre-requisites steps. (The default ones are working for the sample app)
 
-9. Make sure to drag _AppcoinsPurchasing_ game object to the purchaser outlet ## ## your created in your logic object.
+9. Make sure to drag _AppcoinsPurchasing_ game object to the purchaser outlet your created in your logic object.
 
 **NOTE:** If you want to easily debug the interactions with the BDS Purchasing system, you can attach a Unity.Text label to the Purchaser Status text outlet.
 
