@@ -19,14 +19,14 @@ The purchaser class is the core of the whole system and can be tweaked and custo
 | **`UnityEvent`**       | **onInitializeSuccess**<br><br>This event handles the Initialization of the plugin in case of success. | 
 | **`UnityEvent`**       | **onInitializeFailed**<br><br>This event handles the Initialization of the plugin in case of failure. | 
 | **`PurchaseEvent`**       | **onPurchaseSuccess**<br><br>This event handles the purchase of an item (Consumable / Non-consumable)  in case of success.<br>The function that handles this event should receive as argument an AppcoinsProduct object. | 
-| **`PurchaseEvent`**       | **onPurchaseFailed**<br><br>This event handles the purchase of an item (Consumable / Non-consumable)  in case of failure. | 
+| **`PurchaseEvent`**       | **onPurchaseFailed**<br><br>This event handles the purchase of an item (Consumable / Non-consumable)  in case of failure.<br>The function that handles this event should receive as argument an AppcoinsProduct object. | 
 
 ### Method Summary
 
 | Modifier and Type         | Field and Description |                  
 | ------------- | ----------------------- | 
-| **`void`**       | **AddProduct(string skuID, AppcoinsProductType type)**<br><br>Method that registers a product on the Purchaser by skuID(as defined and created on your<br> app's page in the portal) and type.This is where you can define how your product <br>will behave when bought by the user.<br> If type is Consumable the product will be consumed from the user's inventory right after the purchase.<br> If type is NonConsumable the product will remain forever unconsumed of the inventory. | 
-| **`void`**       | **InitializePurchasing()**<br><br>Method that handles Purchase internal initialisation after its setup is done. | 
+| **`void`**       | **AddProduct(string skuID, AppcoinsProductType type)**<br><br>Method that registers a product on the Purchaser by skuID(as defined and created on your<br> app's page in the portal) and type.This is where you can define how your product <br>will behave when bought by the user.<br> If type is Consumable the product will be consumed from the user's inventory right after the purchase.<br> If type is NonConsumable the product will remain forever unconsumed on the inventory. | 
+| **`void`**       | **InitializePurchasing()**<br><br>Method that handles Purchaser internal initialisation after its setup is done. | 
 |**`void`**       | **BuyProductID(string skuID)**<br><br>Method that buys the product , given a skuID. | 
 
 To be notified of the purchaser events the developer needs to AddListerners to them like shown on the example below. This shows a standard way of setting up the purchaser for usage.
