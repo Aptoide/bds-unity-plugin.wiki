@@ -1,4 +1,4 @@
-## 1.1- Package Appcoins.Purchasing.
+## 1.1 Package Appcoins.Purchasing
 
 The developer needs to import the package Appcoins.Purchasing to gain access to the API.To do that the developer should use “using Appcoins.Purchasing” in the import section of the script file.
 
