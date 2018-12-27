@@ -136,3 +136,61 @@ return true;
 | Modifier and Type         | Field and Description |                  
 | ------------- | ----------------------- | 
 | **`bool`**       | **IsValidPayload(string payload)**<br><br>Method that needs to be implemented,by using this interface,<br> and defines an extra security layer by having your own custom validation of the payload<br> of a transaction (for instance with server side confirmation). | 
+
+***
+
+## 1.7 Purchase Processing State
+
+<br>
+
+When processing a purchase there can be 2 statuses:
+
+<br>
+
+| Transaction State        | Description |                  
+| ------------- | ----------------------- | 
+| _**Complete**_       |  The purchase is complete with no errors.<br><br> | 
+| _**Pending**_       |  The purchase is still pending and waiting to be processed.<br><br> |
+
+<br>
+
+***
+
+## 1.8 Initialization Failure Errors
+
+<br>
+
+Errors thrown in the plugin initialization phase.
+
+<br>
+
+| Error Message        | Description |                  
+| ------------- | ----------------------- | 
+| **Purchasing Unavailable**       | The purchasing is not available.<br><br> | 
+| **No Products Available**       | There are no products available.<br><br> |
+| **App Not Known**       | The package name of the APK is different from what is registered in BDS.<br><br> |
+| **Wallet Not Installed**       | The BDS wallet application isn’t installed.<br><br> |
+| **Network Not Available**       | There is not an available connection to the internet.<br><br> |
+
+<br>
+
+***
+
+## 1.9 Purchase Failure Errors
+
+<br>
+
+Errors thrown in the Purchasing phase.
+
+<br>
+
+| Error Message         | Description |                  
+| ------------- | ----------------------- | 
+| **Purchasing Unavailable**       | The purchasing is not available.<br><br>| 
+| **Existing Purchase Pending**       | There is a Purchase over the product that is pending.<br><br> |
+| **Product Unavailable**       | The product is not available.<br><br> |
+| **Signature Invalid**       | The signature of the purchase is invalid.<br><br> |
+| **User Cancelled**       | The user cancelled the Purchase.<br><br> |
+| **Payment Declined**       | The payment of the Purchase was declined.<br><br> |
+| **Duplicate Transaction**       | The transaction already exists.<br><br> |
+| **Unknown**       | The purchasing is not known.<br><br> |
